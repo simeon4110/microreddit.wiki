@@ -4,10 +4,9 @@
 
 1) **Four spaces, not tabs; never, EVER, tabs.**
 
-2) **Variable names**: I'm not sure about this, I've been doing camelCase like the methods, we should probably just
-go with this? (Josh)
+2) **Variable names**: camelCase. Long and descriptive is okey (i.e. userEmail, postBody).
 
-3) Below I say we should use x and y coordinates. I switched to row and col (row = y, col = x) which is backwards from x and y; sorry (Josh). Please use the row col notation from now on. 
+3) **Method names**: camelCase. Describe what the method does. (i.e. parsePostBodyMarkdown()).
 
 4) Simple is **always** better than complicated.
 
@@ -27,7 +26,7 @@ go with this? (Josh)
     }
     ```
 
-5) Don't annotate getter and setter methods. You can--if you so desire--code them into single lines. 
+5) Don't annotate getter and setter methods. You can--if you so desire--code them into single lines. This is probably a personal preference, but docs don't need to be long expositions--follow good coding practices and the code documents itself.
 
     ### Example:
 
@@ -40,7 +39,7 @@ go with this? (Josh)
 
 1) If the variable is only used in private methods, do not create an instance variable.
 
-2) If the variable is a constant use the final tag (I hate the ALLCAPS thing, but if the TA wants ALLCAPS we'll do all caps.)
+2) If the variable is a constant use the final tag (I hate the ALLCAPS thing, use your own discretion.)
 
 ### Example:
 
@@ -102,11 +101,11 @@ is tracked *on* the board, so the player object is tracked from the Board class.
 
 2) Method vars **are not** instance vars. Declare them in the method. A good goal is to have the **least** amount of instance vars you can get away with--a good rule is to only declare instance vars when something can be *changed* via an external call to the class.
 
-3) Constructors are all grouped up at the top, and the constructor's code body must **first** deal with all the setting / getting of instance vars. (Note: you will notice that the constructor orders the vars in the same order as the class initialization.) 
+3) Constructors are all grouped up at the top, and the constructor's code body must **first** deal with all the setting / getting of instance vars. (Note: you will notice that the constructor orders the vars in the same order as the class initialization.) Please, for the love of all things holy, use parameter-less constructors unless for some reason you can't.
 
 4) The main method goes **before** the other methods and **after** the constructors.
 
-5) Quick note about tool classes (i.e. classes that contain only tool methods for testing or preforming tasks, like the UserInput class.) It is TERRIBLY bad form to use instance variables in these types of classes. All variables should be local, and all methods should (for the 99% case) be static. 
+5) Quick note about tool classes. It is TERRIBLY bad form to use instance variables in these types of classes. All variables should be local, and all methods should (for the 99% case) be static. 
 
 ## Classes:
 
@@ -116,7 +115,7 @@ is tracked *on* the board, so the player object is tracked from the Board class.
 /**
  * Class owner: <your name>
  *
- * // Explain what the class IS not what it DOES. You explain what it does in the constructors and methods.
+ * // Explain what the class IS not what it DOES. You explain what it does (if at all) in the constructors and methods.
  */
 public class NewClass {
     int varOne;
@@ -147,7 +146,7 @@ public class NewClass {
 * Note the single blank line between the methods.
 * Note there is **no** space between the class declaration and the instance vars.
 * Always put a blank line **before** a return statement, never **after**.
-* Do **not** document the main function unless it does something unrelated to testing. The only time this will be the case (in our project) is the main loop / initial frame. Otherwise, **none** of the classes need main functions (this doesn't mean you shouldn't create them for testing, just that we don't need them in general.) Also, main functions always go at the top, after the constructor methods.
+* Do **not** document the main function unless it does something unrelated to testing Otherwise, **none** of the classes need main functions (this doesn't mean you shouldn't create them for testing, just that we don't need them in general.) Also, main functions always go at the top, after the constructor methods.
 * Again, method docstrings (javadocs) tell a programmer what a method **does** not how it works. If you need to explain how a method works, you're writing shit code and should try again. How a method **works** should be obvious to anyone that can write code.
 
 Basically, just use the skeletons already set up for the class to model your classes. The only thing I (Josh) care about
@@ -171,18 +170,17 @@ is the spaces between the ) and { and the { must always be on the same line as t
 
 ### Main points:
 
-* I like the prof's rule about return statements, limit them to one per method (this has the added benefit of making you a better programmer by forcing you to think in terms of objects rather than procedures.)
+* Limit return statements to one per method (this has the added benefit of making you a better programmer by forcing you to think in terms of objects rather than procedures.)
 * There is a space between the ) and { at the end of the declaration.
 * There is **always** a return at the end of the declaration.
 * The docstring (javadoc) goes ABOVE the method, and the name of the method should tell you everything you need to know about what it does. If you need to provide an explanation do it in 10 words or less.
-* In line comments should go beside the thing being explained.
+* In line comments should go beside the thing being explained (unless this will make the line longer than 120 chars, then it goes above the line being explained.)
 
     ### Example:
 
     ```java
     Boolean iSuck = true; // I need this note because I'm a bad programmer.
     ```
-
 
 ## Todo's and Issues:
 
@@ -215,11 +213,11 @@ public class Player {
 
 **Note:** remember to *remove* your dummy class when the real implementation is completed by the class owner, if you're having merge, push, or pull issues STOP and call Josh (Samorel) on discord. Please don't fuck the repo's head, I hate having to revert repos on GitHub, it's a total nightmare.
 
-2) **Add :TODO: tags to your code** so you don't forget things and accidentally commit garbage to the repo for the rest of your team to decipher. Look at the example above to see how they work. If you're using IntelliJ (probably eclipse as well) you can set up your environment so that every time you try and commit, it scans for :TODO: tags and **warns you to deal with them before you commit. This is a very powerful feature, and prevents hard to track issues from getting into the production (well, the only) code base.** :TODO: tags **must** be added in comment blocks / inline comments (I know, this seems obvious, but for some reason people always fuck it up.)
+2) **Add :TODO: tags to your code** so you don't forget things and accidentally commit garbage to the repo for the rest of your team to decipher. Look at the example above to see how they work. If you're using IntelliJ (probably eclipse as well) you can set up your environment so that every time you try and commit, it scans for :TODO: tags and **warns you to deal with them before you commit. This is a very powerful feature, and prevents hard to track issues from getting into the production code base.** :TODO: tags **must** be added in comment blocks / inline comments (I know, this seems obvious, but for some reason people always fuck it up.)
 
 ## Custom iterators:
 
-Use 'i' as your iterator variable **only** when iterating over a known-limit counter int. 
+Use 'i' as your iterator variable **only** when iterating over a known-limit counter int. If you need more use j,k,l,m, etc.
 
 ### Example:
 
@@ -228,9 +226,8 @@ for (int i = 0; i <= 4; i++) {
     // do something
 }
 ```
-If you need more vars, use j, k. You will see many similar loops in the Board and ObstacleMap classes. 
 
-### Example:
+### Example with more vars:
 
 ```java
 for (int i = 0; i <= 4; i++) {
@@ -239,8 +236,6 @@ for (int i = 0; i <= 4; i++) {
     }
 }
 ```
-
-**NOTE:** This depends also on the TA's preferences.
 
 ### Otherwise:
 
@@ -268,6 +263,8 @@ Add the spaces, this looks like shit.
 
 1) Lines longer than 120 chars. Keep your statements/expressions shorter than this, or carry them over. 
 
+2) Put the operator at the beginning of the line:
+
 ### Example:
 
 ```java
@@ -279,4 +276,4 @@ if (this == that
 ```
 Just make sure you put the main operators at the beginning of each line (in this case the && and || operators.) And you double tab the actual code body. Also, "if (" is 4 chars, so it makes the code block look nice.
 
-2) Overly nested loops. If you're going 3 or 4 layers deep, make sure you're not making life too hard for yourself.
+3) Overly nested loops. If you're going 3 or 4 layers deep, make sure you're not making life too hard for yourself.
